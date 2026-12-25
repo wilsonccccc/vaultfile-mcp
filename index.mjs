@@ -98,6 +98,21 @@ function luhnOk(d) {
   return s % 10 === 0;
 }
 
+function ibanOk(raw) {
+  const clean = raw.replace(/\s+/g, "").toUpperCase();
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(clean)) return false;
+  const rearranged = clean.slice(4) + clean.slice(0, 4);
+  let rem = 0;
+  for (let i = 0; i < rearranged.length; i++) {
+    const code = rearranged.charCodeAt(i);
+    const digits = code >= 65 ? String(code - 55) : rearranged[i];
+    for (let j = 0; j < digits.length; j++) {
+      rem = (rem * 10 + (digits.charCodeAt(j) - 48)) % 97;
+    }
+  }
+  return rem === 1;
+}
+
 function runTool(name, args = {}) {
   if (name === "redact_pii") {
     const counts = {};
@@ -107,13 +122,25 @@ function runTool(name, args = {}) {
       return solid ? "█".repeat(Math.min(12, Math.max(6, m.length))) : `[${t}_${counts[t]}]`;
     };
     let out = String(args.text || "");
-    out = out.replace(/\b(sk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,})\b/g, (m) => rep("API_KEY", m));
+    // API keys & tokens: OpenAI (sk-), Stripe (sk_live_/sk_test_/rk_live_/pk_live_), AWS (AKIA/ASIA), GitHub (ghp_/gho_/ghs_/github_pat_)
+    out = out.replace(
+      /\b((?:sk|rk|pk)_(?:live|test)_[A-Za-z0-9]{16,}|sk-(?:proj-|live-|test-)?[A-Za-z0-9_-]{20,}|(?:AKIA|ASIA)[0-9A-Z]{16}|(?:ghp|gho|ghs)_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{22,})\b/g,
+      (m) => rep("API_KEY", m)
+    );
     out = out.replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, (m) => rep("EMAIL", m));
+    // EU / International IBAN (ISO 13616 Mod-97 verified)
+    out = out.replace(/\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b/g, (m) =>
+      ibanOk(m) ? rep("IBAN", m) : m
+    );
     out = out.replace(/\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g, (m) => rep("SSN", m));
     out = out.replace(/\b(?:\d[ -]*?){13,19}\b/g, (m) => {
       const d = m.replace(/\D/g, "");
       return d.length >= 13 && d.length <= 19 && luhnOk(d) ? rep("CREDIT_CARD", m) : m;
     });
+    // International & US/KR phone numbers
+    out = out.replace(/(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)|\b0\d{1,2}|\b[2-9]\d{2})[\s.-]\d{3,4}[\s.-]\d{4}\b/g, (m) =>
+      rep("PHONE", m)
+    );
     return JSON.stringify({ redactedText: out, counts, webUi: "https://ddukkit.com/files/pii-text-redactor/" }, null, 2);
   }
 
