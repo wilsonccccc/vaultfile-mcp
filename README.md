@@ -1,19 +1,23 @@
-﻿# 🛡️ VaultFile MCP (aultfile-mcp)
+﻿# 🛡️ VaultFile MCP (`vaultfile-mcp`)
 
-> **Zero-upload local privacy & file utility MCP Server for AI Coding Agents** — official companion to **[VaultFile (https://ddukkit.com/files/)](https://ddukkit.com/files/)** (48 100% browser-executed file tools with 0 bytes uploaded).
+> **Zero-upload local privacy & file utility MCP Server for AI Coding Agents** — official open-source companion to **[VaultFile by ddukkit (https://ddukkit.com/files/)](https://ddukkit.com/files/)** (48 100% browser-executed file tools in 10 languages with 0 bytes uploaded).
 
 [![Live Web Studio](https://img.shields.io/badge/Live_Web_Tools-48_Zero--Upload_Tools-10b981?style=for-the-badge)](https://ddukkit.com/files/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5?style=for-the-badge)](./LICENSE)
+[![10 Languages](https://img.shields.io/badge/Languages-10_Locales_589_Pages-4f46e5?style=for-the-badge)](https://ddukkit.com/files/global-hub/)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0_npm_deps-0ea5e9?style=for-the-badge)](./package.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-334155?style=for-the-badge)](./LICENSE)
 
-## ⚡ 1-Command Install (Zero Dependencies · Node.js 20+)
+---
+
+## ⚡ 1-Command Install (Zero npm Dependencies · Node.js 20+)
 
 ### Claude Code
-\\\ash
+```bash
 claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp
-\\\
+```
 
-### Cursor / Google Antigravity / Windsurf (mcp_config.json)
-\\\json
+### Cursor / Google Antigravity / Windsurf / Claude Desktop (`mcp_config.json`)
+```json
 {
   "mcpServers": {
     "vaultfile": {
@@ -22,23 +26,42 @@ claude mcp add vaultfile -- npx -y github:yonggunyoung/vaultfile-mcp
     }
   }
 }
-\\\
+```
 
-## 🧰 Built-in Local MCP Tools (0 External API Calls)
+---
 
-| Tool | What It Does Locally | Web UI Companion |
+## 🧰 Built-In Local MCP Tools (0 External API Calls · 100% Local stdio)
+
+| Tool | What It Does Locally | Visual Browser Companion |
 | :--- | :--- | :--- |
-| \edact_pii\ | Scrubs emails, US SSNs, Luhn-validated credit cards, EU IBANs & AWS/OpenAI/Stripe/GitHub API keys into \[EMAIL_1]\ tokens before prompting external LLMs | [AI Prompt Privacy Scrubber](https://ddukkit.com/files/pii-text-redactor/) |
-| \hash_file_checksum\ | Hardware-fast SHA-256, SHA-512 & MD5 binary verification | [File Hash Checksum Verifier](https://ddukkit.com/files/file-hash-checksum/) |
-| \parse_ofx_to_csv\ | Converts QuickBooks/Bank OFX, QFX & QBO exports to clean QuickBooks/Xero CSV | [Bank Statement QBO/OFX Cleaner](https://ddukkit.com/files/bank-statement-csv-cleaner/) |
-| \shift_subtitles\ | Converts SRT ↔ WebVTT ↔ plain transcript & shifts cues by ±ms | [Subtitle SRT/VTT Shifter](https://ddukkit.com/files/subtitle-srt-vtt-converter/) |
-| \create_ics_invite\ | Generates RFC 5545 \.ics\ calendar invites for Apple/Google/Outlook | [Universal ICS Generator](https://ddukkit.com/files/ics-calendar-generator/) |
+| `redact_pii` | Scrubs emails, US SSNs, Luhn-validated credit cards, EU IBANs & AWS/OpenAI/Stripe/GitHub API keys into deterministic `[EMAIL_1]` / `[API_KEY_1]` tokens before prompting external LLMs | [AI Prompt Privacy Scrubber](https://ddukkit.com/files/pii-text-redactor/) |
+| `hash_file_checksum` | Hardware-fast SHA-256, SHA-512 & MD5 binary verification on local files | [File Hash Checksum Verifier](https://ddukkit.com/files/file-hash-checksum/) |
+| `parse_ofx_to_csv` | Converts bank OFX, QFX & QBO exports directly into clean QuickBooks/Xero CSV | [Bank Statement QBO/OFX Cleaner](https://ddukkit.com/files/bank-statement-csv-cleaner/) |
+| `shift_subtitles` | Converts SRT ↔ WebVTT ↔ plain text and shifts cue timestamps by `±ms` | [Subtitle SRT/VTT Shifter](https://ddukkit.com/files/subtitle-srt-vtt-converter/) |
+| `create_ics_invite` | Generates RFC 5545 `.ics` calendar invites compatible with Apple/Google/Outlook | [Universal ICS Generator](https://ddukkit.com/files/ics-calendar-generator/) |
 
-## 🌐 Need Visual Browser Tools? (48 Free Tools · 6 Languages)
-Visit **[https://ddukkit.com/files/](https://ddukkit.com/files/)** for:
-- **PDF Studio**: Merge, Split, Compress to exact 100KB/200KB/500KB, Visual Side-by-Side Contract Diff, Permanent Blackout Flatten Redactor, USD/EUR Freelance PDF Invoice Generator
-- **Privacy & Images**: Lossless iPhone GPS/EXIF Scrubber, Edge-Aware Background Remover, HEIC/WebP/AVIF Batch Converter, US Visa (2×2") & EU Passport (35×45mm) Cropper, Brand Palette & WCAG Auditor
-- **Audio & Video**: Pure-JS MP4/WebM → Animated GIF89a (no 30MB FFmpeg download), WebAudio Trimmer & Podcast Silence Cutter
-- **1-Click Pipelines**: Chain Convert → Resize → Exact-KB Compress → Strip EXIF → Bulk Rename → ZIP locally!
+---
 
-Available in English (\/files/\), Korean (\/files/ko/\), Japanese (\/files/ja/\), Spanish (\/files/es/\), German (\/files/de/\), and Portuguese (\/files/pt/\).
+## 🌐 Visual Browser Companion — 48 Free Zero-Upload Tools in 10 Languages
+
+Need visual PDF diffing, exact 100KB PDF compression, lossless iPhone GPS/EXIF removal, pure-JS MP4→GIF89a, or 1-click multi-step pipelines? Every tool below runs **100% inside browser RAM (verifiable in Chrome DevTools Offline Mode)**:
+
+- **PDF Studio**: [Compress PDF to 100KB](https://ddukkit.com/files/compress-pdf-to-100kb/), [Merge PDF](https://ddukkit.com/files/merge-pdf/), [Visual 2-PDF Contract Diff](https://ddukkit.com/files/pdf-compare-diff/), [Permanent Blackout PDF Redactor](https://ddukkit.com/files/redact-sanitize-pdf/), [Free PDF Invoice Generator](https://ddukkit.com/files/invoice-pdf-generator/)
+- **Privacy & Images**: [Lossless EXIF/GPS Scrubber](https://ddukkit.com/files/remove-exif-metadata/), [Edge-Aware Background Remover](https://ddukkit.com/files/bg-remover-chroma/), [HEIC to JPG/PNG](https://ddukkit.com/files/heic-to-jpg/), [US Visa & EU Passport Resizer](https://ddukkit.com/files/passport-photo-resizer/)
+- **Media & Pipelines**: [Pure-JS Video to GIF89a](https://ddukkit.com/files/video-to-gif-webp/), [Audio Silence Cutter](https://ddukkit.com/files/audio-silence-remover-speed/), [1-Click Multi-Step Workflow Pipeline](https://ddukkit.com/files/workflow-pipeline/)
+- **Zero-Upload Comparisons**: [VaultFile vs iLovePDF](https://ddukkit.com/files/vs/ilovepdf/) · [VaultFile vs Smallpdf](https://ddukkit.com/files/vs/smallpdf/) · [VaultFile vs Adobe Acrobat](https://ddukkit.com/files/vs/adobe-acrobat/) · [VaultFile vs TinyPNG](https://ddukkit.com/files/vs/tinypng/)
+
+### 🌍 Native 10-Language Editions
+| English | 한국어 | 日本語 | 繁體中文 | Deutsch | Français | Italiano | Polski | Español | Português |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [/files/](https://ddukkit.com/files/) | [/files/ko/](https://ddukkit.com/files/ko/) | [/files/ja/](https://ddukkit.com/files/ja/) | [/files/zh-tw/](https://ddukkit.com/files/zh-tw/) | [/files/de/](https://ddukkit.com/files/de/) | [/files/fr/](https://ddukkit.com/files/fr/) | [/files/it/](https://ddukkit.com/files/it/) | [/files/pl/](https://ddukkit.com/files/pl/) | [/files/es/](https://ddukkit.com/files/es/) | [/files/pt/](https://ddukkit.com/files/pt/) |
+
+---
+
+## 🔍 Testing & Directory Discovery
+- Test locally with the official MCP Inspector or Glama Inspector: `npx @modelcontextprotocol/inspector node index.mjs`
+- Press & Reviewer Verification Kit: [https://ddukkit.com/files/global-hub/](https://ddukkit.com/files/global-hub/)
+- Official MCP Documentation: [https://ddukkit.com/files/mcp/](https://ddukkit.com/files/mcp/)
+
+## 📄 License
+MIT © [SummonPet Studio / ddukkit](https://ddukkit.com/)
