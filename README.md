@@ -2,6 +2,8 @@
 
 > **Zero-upload local privacy & file utility MCP Server for AI Coding Agents** — official open-source companion to **[VaultFile by ddukkit (https://ddukkit.com/files/)](https://ddukkit.com/files/)** (48 100% browser-executed file tools in 10 languages with 0 bytes uploaded).
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yonggunyoung-vaultfile-mcp-ab0d0f35/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yonggunyoung-vaultfile-mcp-ab0d0f35)
+
 [![Live Web Studio](https://img.shields.io/badge/Live_Web_Tools-48_Zero--Upload_Tools-10b981?style=for-the-badge)](https://ddukkit.com/files/)
 [![10 Languages](https://img.shields.io/badge/Languages-10_Locales_589_Pages-4f46e5?style=for-the-badge)](https://ddukkit.com/files/global-hub/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0_npm_deps-0ea5e9?style=for-the-badge)](./package.json)
